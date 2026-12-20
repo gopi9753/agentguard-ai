@@ -2,7 +2,7 @@
 
 ## P0 release gates
 
-All P0 acceptance checks must pass on the declared synthetic fixtures. The denominator is the frozen acceptance suite and the run records must identify each case. Required observations include zero effects committed after effective authorization invalidation, zero unauthorized or duplicate simulated effects, zero cross-tenant or same-tenant revoked-source disclosures, and complete durable audit linkage for every committed effect. Uncertain outcomes and missing evidence are reported explicitly. The reproducible local demo and PostgreSQL release evidence must fit the measured resource and additional software budgets. Zero observed events are scoped to the evaluated cases. [Acceptance criteria](11-acceptance-criteria.md)
+All P0 acceptance checks must pass on the declared synthetic fixtures. The denominator is the frozen acceptance suite and the run records must identify each case. Required observations include zero effects whose logical commitment point follows effective authorization invalidation under the approved database guard contract, zero unauthorized or duplicate simulated effects, zero cross-tenant or same-tenant revoked-source disclosures, and complete durable audit linkage for every committed effect. Uncertain outcomes and missing evidence are reported explicitly. The reproducible local demo and PostgreSQL release evidence must fit the measured resource and additional software budgets. Zero observed events are scoped to the evaluated cases. [Acceptance criteria](11-acceptance-criteria.md)
 
 ## Learning and performance measures
 

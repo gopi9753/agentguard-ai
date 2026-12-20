@@ -8,7 +8,7 @@
 - Target market: Global
 - Additional financial investment: INR 0
 - Initial project duration target: 55 days
-- Current lifecycle stage: Understand
+- Current lifecycle stage: Build
 
 AgentGuard AI is an enterprise-oriented AI agent execution,
 security, governance, observability and evaluation platform.
@@ -712,35 +712,32 @@ documentation or generated code.
 
 ## 25. Current Stage Restriction
 
-Current approved stage: Understand.
+Current approved stage: Stage 03 - Build.
 
-Allowed activities:
+The maintainer closed Design and authorized local implementation
+in AG-BUILD-001. The Build entry task itself is documentation only.
 
-- Verify the existing project workspace.
-- Document product requirements.
-- Define target users and use cases.
-- Identify technical constraints.
-- Define measurable acceptance criteria.
-- Document MVP scope and priorities.
-- Prepare the research plan.
-- Document the SCALE framework.
-- Define market validation objectives.
-- Identify risks and assumptions.
-- Prepare the 55-day roadmap.
-- Verify documentation completeness.
+Allowed Build activities:
 
-Prohibited during this stage:
+- Implement the approved P0 workflow within the existing architecture,
+  starting with database-independent Python domain models, a typed
+  deterministic provider, pure policy evaluation and workflow contracts.
+- Write and run focused local unit tests and update documentation and
+  evidence incrementally within the authorized task.
+- After AC-035 passes in a separately authorized rehearsal, implement
+  database-dependent work under the approved contracts.
 
-- Implementing application functionality.
-- Installing new application dependencies.
-- Downloading AI models.
-- Provisioning databases.
-- Deploying services.
-- Running application benchmarks.
-- Creating external resources.
-- Committing or pushing automatically.
-- Advancing to the Design stage.
+Build restrictions:
+
+- Keep database-dependent implementation blocked until a separately
+  authorized AC-035 feasibility rehearsal records a measured PASS.
+  Reconfirm the applicable resource and PostgreSQL checks at release.
+- The stage-entry task permits no application code, dependency or
+  software installation, provisioning, service or container starts,
+  model downloads, research runs or benchmarks.
+- Maintain zero additional financial investment. Obtain separate
+  authorization for external actions, staging, commits and pushes.
+- Obtain explicit maintainer approval before advancing to Test or any
+  later lifecycle stage.
 
 Stop when the current approved task is complete.
-
-Wait for explicit maintainer approval before advancing.

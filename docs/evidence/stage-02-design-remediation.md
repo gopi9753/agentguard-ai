@@ -1,0 +1,75 @@
+# Stage 02 focused Design remediation
+
+| Field | Record |
+| --- | --- |
+| Task | AG-DESIGN-004 · 2026-12-19 · Stage 02 Design |
+| Objective and prompt | Resolve all five AG-DESIGN-003 findings in the existing contracts and record verification while preserving scope, identifiers, instructions and schedule. |
+| Related Git commit | Base `2497d83fa9ab9c8ea2d9256ee993df768edaf702`. Remediation is in the working tree. |
+| Configuration | Local Windows workspace verified. Actual selected model and reasoning effort **NOT VERIFIED**. |
+| Human review | Maintainer approved the bounded P0 logical approval deadline in this task. The revised candidate awaits focused independent rereview and explicit Design exit and Build disposition. |
+
+## Finding dispositions and decisions
+
+| Finding | Documentation disposition | Planned verification |
+| --- | --- | --- |
+| AG-D003-01 · HIGH | Recorded the maintainer-approved logical deadline. Valid requester, approver and executor authority and an exact action binding are required at the final primary database UTC sample, strictly before expiry. The same transaction must become durable and supported observers take the scoped gate. Post-deadline commit is allowed when the guard passed in time. Rollback preserves zero effect, receipt and consumption. Clock failure closes execution until controlled verification, reconciliation and invalidation of outstanding affected approvals. | AC-007/T-007 before/equal/after, early guard with late durable commit, early guard with rollback, unhealthy/regressed time and verified resumption. [Deadline contract](../design/05-security-and-threat-model.md#approval-deadline-and-commitment) |
+| AG-D003-02 · HIGH | Specified the effective writer per entry point, tenant scope, gate mode, transaction boundary and direct-write denial. Same-tenant writers serialize on X. S supports concurrent projections and waits for the writer. Non-login constrained routine owners use narrow privileges and RLS. Privileged runtime role transitions and PUBLIC execution are denied by design. Operational changes outside the transactional gate require a quiesced cutover. | AC-001/006/007/025/026/030 role and mutation checks, pooled scope, missing/invalid tenant, and ordered revocation races. [Writer matrix](../design/02-domain-and-data-model.md#authority-writer-and-privilege-matrix) |
+| AG-D003-03 · MEDIUM | Defined one transition contract. The atomic effect transaction records consumption, receipt, mandatory evidence and terminal fence, and releases capacity. A separate projection is idempotent. Unresolved live generations retain capacity. Audit-incomplete committed operations remain terminal, quarantined and outside execution/admission quota. Expired queued and approval-wait work releases quota under the gate. | AC-008/028/029/030 deadlines, capacity and fence, projection delay and restart, audit persistence failure and explicit incomplete repair. [Transition contract](../design/06-durable-execution-and-recovery.md#authoritative-state-and-transitions) |
+| AG-D003-04 · MEDIUM | Unified API and storage admission. Existing matching keys require read authority and exact binding. Existing accessible conflict yields 409. Inaccessible keys receive the generic hidden-resource response. Only new work requires submit and ticket authority. | AC-008/T-008 submit revoked with read retained, read revoked, accessible conflict and separate tenant reuse. [Submission contract](../design/03-api-and-identity-contracts.md#run-submission-and-duplicate-authorization) |
+| AG-D003-05 · MEDIUM | Aligned the three-arm protocol and architecture on a single 1/0/UNKNOWN score per assigned opportunity. Count additional effects separately and retain UNKNOWN in missingness and bounds without enforcement credit. | Planned scorer fixtures for two effects on one opportunity, verified absence and a separate unresolved case. [Scorer fixtures](../../research/research-protocol.md#planned-scorer-fixtures) |
+
+The coarse gate keeps the ordering easy to inspect at concurrency one. Its cost is shared-reader contention while a writer holds the gate, and same-tenant writes serialize even when their rows differ. Database time must be trustworthy within the supported host assumptions. The recovery contract covers the bounded local simulated transaction. Research conclusions remain limited to matched scripted opportunities in the contained study.
+
+## Changed files
+
+- Design contracts [data model](../design/02-domain-and-data-model.md), [API and identity](../design/03-api-and-identity-contracts.md), [retrieval](../design/04-agent-rag-mcp-design.md), [security](../design/05-security-and-threat-model.md), [durable execution](../design/06-durable-execution-and-recovery.md), [verification](../design/07-test-and-resource-strategy.md), [research architecture](../design/08-research-evaluation-architecture.md), [traceability](../design/09-requirements-traceability.md) and [architecture decisions](../design/10-architecture-decisions.md).
+- Requirements and plans [functional](../understand/07-functional-requirements.md), [nonfunctional](../understand/08-nonfunctional-requirements.md), [success metrics](../understand/10-success-metrics.md), [acceptance](../understand/11-acceptance-criteria.md), [open questions](../understand/14-assumptions-and-open-questions.md), [research protocol](../../research/research-protocol.md) and [lifecycle gates](../planning/lifecycle-stage-gates.md).
+- Updated the [evidence index](README.md) and created this record.
+
+## Verification
+
+| Check | Result | Observed evidence |
+| --- | --- | --- |
+| Repository and task scope | PASS | Expected root and HEAD. 49 project files, including 46 Markdown, ten architecture records, two Git hygiene files and one license. Compared with task entry: 17 modified, one created and zero deleted. All changes are documentation. |
+| Git state and protected files | PASS | `main...origin/main` with local tracking `0 0`. 13 tracked modifications and 13 untracked files, all unstaged. AGENTS.md SHA-256 `188DC08D25C6A284A8CFB8F28974B25D260BD44DFDE9177792134049F3D6EDC4`. Roadmap SHA-256 `17B87B5C7706F4EF344D5AF9951CD0D062AFF89DB2B9C5126102E14E2F6E8470`. Both match task entry, and the roadmap byte-matches HEAD. |
+| Traceability and local references | PASS | 24 functional and 11 nonfunctional requirements, 35 distinct acceptance criteria and 35 planned tests, with 19 P0, 13 P1 and 3 P2. Requirement identifiers, priorities and AC/T mappings match committed baseline. 340 local link occurrences resolve, with zero unresolved. Three JSON examples parsed. 16 Mermaid diagrams were structurally inspected. Rendering **NOT RUN**. |
+| Finding coverage and consistency | PASS for documentation | Five dispositions, 14 writer/access rows, ten transition rows, four duplicate-key paths and three planned scorer fixtures. Cross-read the requirements, AC/T cases, ordering and state definitions, API outcomes and protocol. Runtime enforcement remains unverified. |
+| Runtime, research and next stage | NOT RUN / BLOCKED | PostgreSQL, application tests, resource rehearsal, rendering and experiments did not run. Build remains gated on rereview and approval. |
+
+Read the attached brief and documents with `Get-Content` and `rg -n`. Recorded the initial inventory and SHA-256 manifest with `rg --files --hidden --no-ignore` and `Get-FileHash`. Used `git rev-parse --show-toplevel HEAD`, `git --no-optional-locks status --short --branch --untracked-files=all`, `git rev-list --left-right --count HEAD...origin/main`, `git ls-tree`, `git cat-file`, `git show`, `git diff --check` and `git diff --cached --exit-code`. Used `python -B -` through PowerShell standard input for targeted Markdown edits and verification of scope, identifiers, links, Markdown tables, JSON examples and diagram structure. The verifier created no script, fixtures or application artifacts. The privileged SQL, locking and clock behavior were reviewed against official PostgreSQL documentation linked from the affected contracts. No dependencies were installed and no services or experiments were run.
+
+## Remaining gates
+
+The candidate awaits independent rereview of the documented contract corrections. No independent rereview occurred during AG-DESIGN-004. Design remains active and Build is **BLOCKED** pending explicit approval. Database-dependent P0 Build also requires a measured AC-035 **PASS** in a separately authorized rehearsal. Verify effective roles, locking, trusted-clock settings, projection and fault behavior on the selected PostgreSQL version in the approved stages. Held-out research requires independent fixture review, finalized protocol and analysis freeze, and later execution authorization. Application functionality is **NOT IMPLEMENTED**. Runtime tests, Mermaid rendering, AC-035, benchmarks and experiments are **NOT RUN**.
+
+## AG-DESIGN-006 follow-up on AG-D003-04
+
+| Field | Record |
+| --- | --- |
+| Task and objective | AG-DESIGN-006 · 2026-12-19 · Design. Resolve the remaining hidden operation-key occupancy disclosure in the bounded P0 simulator. Preserve the previous dispositions for the other findings. |
+| Configuration | Local Windows. Actual selected model and reasoning effort **NOT VERIFIED**. |
+| Related Git commit | Base `2497d83fa9ab9c8ea2d9256ee993df768edaf702`. Follow-up resides in the working tree. |
+| Human review | Maintainer authorized refining the P0 namespace. The AG-D003-04 follow-up awaits independent closure review. Design remains active and Build requires explicit approval. |
+
+The earlier AG-D003-04 disposition is superseded by preauthorizing the requester's ticket scope before any operation lookup. Current own-run and explicit ticket read grants authorize minimal historical metadata for every operation owned by that requester for the ticket. The P0 review found no independent per-run metadata deny in that scope. Reviewer and approver reads retain their separate scope. Current document and source permissions govern historical result and audit content. If a later design needs independent per-run existence controls, it must use a namespace that can be authorized before lookup.
+
+Every valid denied-scope submission takes the same generic 404 path before any key-specific work or admission checks, whether the key exists or is absent. An authorized matching duplicate preserves historical status or receipt after submit revocation. An absent key requires current submit and ticket submission grants, and an authorized conflict returns 409. The four-column uniqueness constraint and composite run FK enforce identity and ownership in addition to gate serialization. The client key becomes a single UUIDv7 so its 24-hour first-use timestamp is intrinsic to the nonce and cannot be refreshed after retirement without changing that identity. This changes the draft API header format and requires no compatibility migration at this stage. The coarse tenant gate still admits contention and supports no constant-latency claim. [UUIDv7 format](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7) · [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS) · [READ COMMITTED](https://www.postgresql.org/docs/current/transaction-iso.html#XACT-READ-COMMITTED) · [Row locking](https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS)
+
+### Follow-up files
+
+- [Functional requirements](../understand/07-functional-requirements.md), [nonfunctional requirements](../understand/08-nonfunctional-requirements.md) and [acceptance criteria](../understand/11-acceptance-criteria.md).
+- [Domain and database model](../design/02-domain-and-data-model.md), [API and identity](../design/03-api-and-identity-contracts.md), [historical retrieval](../design/04-agent-rag-mcp-design.md), [threat model](../design/05-security-and-threat-model.md), [durable execution](../design/06-durable-execution-and-recovery.md), [test strategy](../design/07-test-and-resource-strategy.md), [traceability](../design/09-requirements-traceability.md) and [architecture decisions](../design/10-architecture-decisions.md).
+- This remediation evidence record.
+
+### Follow-up verification
+
+| Check | Result | Observed evidence |
+| --- | --- | --- |
+| Preauthorization and historical visibility | PASS for documentation | Cross-read API, data, recovery, threat and historical projection contracts. Scope entitlement precedes full-identity lookup. The same denial branch applies to absent and occupied keys. Matching historical reads survive submit revocation. Source-dependent content remains subject to current grants. |
+| Identity, concurrency and traceability | PASS for documentation | Matching four-column unique identity and composite run FK. AC-008/T-008 and AC-029/T-029 cover cases A–H, with first-use races specified under the tenant gate. 24 functional and 11 nonfunctional requirements, 35 distinct acceptance criteria and 35 planned tests. Identifier mappings and priorities match HEAD at 19 P0, 13 P1 and 3 P2. |
+| Files, references and formatting | PASS | 49 project files including 46 Markdown files. Compared byte hashes with task entry. Exactly 12 existing Markdown files changed, zero files created or deleted. All 363 local Markdown link occurrences resolved, including heading anchors. Three API JSON examples parsed. Zero trailing spaces in the task files. |
+| Protected files | PASS | AGENTS.md `188DC08D25C6A284A8CFB8F28974B25D260BD44DFDE9177792134049F3D6EDC4`. Roadmap `17B87B5C7706F4EF344D5AF9951CD0D062AFF89DB2B9C5126102E14E2F6E8470`. Both hashes match the brief and task entry. |
+| Git | PASS with pre-existing whitespace diagnostic | `main...origin/main`, 0 ahead and 0 behind its local tracking ref. 13 tracked modifications and 13 untracked files were already present at entry. The index is empty of changes. Plain `git diff --check` flagged pre-existing CRLF lines in the protected AGENTS.md. `git -c core.whitespace=cr-at-eol diff --check` passed. |
+| Runtime and review | NOT RUN / BLOCKED | Application and schema are **NOT IMPLEMENTED**. API, PostgreSQL, security and timing tests, rehearsal and research experiments are **NOT RUN**. Independent closure review and explicit stage approval remain pending. |
+
+Read the brief and contracts with `Get-Content` and `rg -n`. Used `rg --files --hidden`, `Get-FileHash -Algorithm SHA256` and `git rev-parse --show-toplevel HEAD` for the entry baseline. Inspected `git status --short --branch`, `git status --porcelain=v1 --untracked-files=all` and `git rev-list --left-right --count HEAD...origin/main`. Ran the two diff checks documented above and `git diff --cached --exit-code`. Used `python --version` and an inline `python -B -` verifier with `rg --files --hidden --no-ignore` and `git show HEAD:<path>` for file scope, protected hashes, traceability, local links, contract assertions, JSON and whitespace. The verifier wrote no files. Documentation edits were applied with `apply_patch`. No services, dependency installations or Git writes occurred.

@@ -1,10 +1,24 @@
 # Implementation backlog
 
-Work is proposed. The maintainer approves Design before selecting contracts and approves Build before implementation. See [acceptance criteria](../understand/11-acceptance-criteria.md) for the planned tests and [stage gates](lifecycle-stage-gates.md) for entry and exit evidence.
+The maintainer authorized local Build work in AG-BUILD-001. This sequence orders the approved work under the current database gate. See [acceptance criteria](../understand/11-acceptance-criteria.md) for the planned tests and [stage gates](lifecycle-stage-gates.md) for entry and exit evidence.
+
+## Database-independent Build sequence
+
+Use offline synthetic fixtures and the approved P0 contracts. Keep database, network and tool side effects outside these units.
+
+1. Define Python domain models and unit tests for tenant and actor identities, ticket and operation identity, run phases and tool outcomes, and action proposals and approval bindings. Test invalid data and prohibited state transitions against the [domain model](../design/02-domain-and-data-model.md#domain-contracts) and [transition contract](../design/06-durable-execution-and-recovery.md#authoritative-state-and-transitions). Start here.
+2. Define the typed provider port and deterministic mock outputs. Test repeatability, bounded evidence input, and rejection of malformed output before tool dispatch. Use synthetic, already-authorized context fixtures. [Runtime contract](../design/04-agent-rag-mcp-design.md#runtime) · AC-003/T-003.
+3. Implement pure policy evaluation over typed proposals, a fixed tool allowlist and supplied authority facts. Test allow, deny by default, require approval, missing authority and inert untrusted content. Keep the commitment-time recheck, trusted database clock and consumption in the later executor transaction. [Policy and approval contract](../design/05-security-and-threat-model.md#ag-r01-authorization-ordering) · AC-005–007/T-005–007 and AC-026/T-026.
+4. Assemble workflow and v1 request/result contracts around the typed provider and policy. Test orchestration with fakes and cover denial without dispatch, a paused approval request, and eligible work handed off as an execution intent. Keep actual identity enforcement, admission, retrieval, execution and audit persistence for the PostgreSQL-backed slices. [Workflow](../design/01-system-architecture.md#p0-workflow) · [API schemas](../design/03-api-and-identity-contracts.md#schemas-and-synthetic-examples) · AC-002/T-002 and AC-008/T-008.
+5. Review the component tests and record which pieces of the planned acceptance checks they exercise. Retain the database-backed checks for transactions, authority ordering, tenant isolation, recovery and audit integrity in the [traceability matrix](../design/09-requirements-traceability.md).
+
+## Gated persistence work and later scope
+
+Obtain separate rehearsal authorization and pass AC-035 before implementing the PostgreSQL-backed parts of rows 1–6. Reuse the database-independent contracts and work through the existing dependency order below.
 
 | Order | Priority and deliverable | Requirements | Dependency and completion evidence |
 | --- | --- | --- | --- |
-| 0 | P0. Measured database feasibility gate. | NFR-011 | Authorized later-stage native PostgreSQL and Python compatibility and coexistence rehearsal within the resource budget. Record AC-035 before database-dependent Build and reconfirm at release. |
+| 0 | P0. Measured database feasibility gate. | NFR-011 | Separately authorized native PostgreSQL and Python compatibility and coexistence rehearsal within the resource budget. Record AC-035 before database-dependent Build and reconfirm at release. |
 | 1 | P0. Versioned API, local identities and tenant boundary. | FR-001, FR-002, NFR-001, NFR-008 | Approved Design, identity and schema decisions. Auth, invalid-input and tenancy tests. |
 | 2 | P0. PostgreSQL state, checkpoint transitions and typed deterministic runtime. | FR-003, FR-008, NFR-004, NFR-005 | Feasibility gate and approved transition invariants. Verify durable receipts, delayed acknowledgment, duplicate submission, retry only after confirmed no effect, uncertainty and capacity recovery. |
 | 3 | P0. Authorized textual RAG and fixed simulated tools. | FR-004, FR-005 | Context and tenant rules. Validate citation and simulator schemas and test historical result access after same-tenant source revocation. |

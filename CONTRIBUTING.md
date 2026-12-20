@@ -1,6 +1,6 @@
 # Contributing
 
-The approved stage is Understand. Keep changes in discovery documentation and repository hygiene until the maintainer approves Design. Follow the [engineering instructions](AGENTS.md) and [stage gates](docs/planning/lifecycle-stage-gates.md).
+The approved stage is Build. Follow the approved architecture and start with database-independent implementation. Database-dependent contributions require a measured AC-035 PASS in a separately authorized rehearsal. Follow the [engineering instructions](AGENTS.md), [implementation sequence](docs/planning/implementation-backlog.md) and [stage gates](docs/planning/lifecycle-stage-gates.md).
 
 Use stable requirement IDs, link to the authoritative definition and add or update the associated acceptance check. Label proposals, observations and unknowns explicitly. Use synthetic or appropriately licensed content and keep private material out of Git. Review untracked and staged content before any approved publication. Repository ignore rules supplement that review.
 
