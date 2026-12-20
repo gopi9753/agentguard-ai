@@ -14,6 +14,7 @@
 | [Python foundation](stage-03-build-foundation.md) | AG-BUILD-002 domain contracts, unit-test results, requirement mapping and remaining checks. |
 | [Typed provider](stage-03-build-provider.md) | AG-BUILD-003 provider contracts, deterministic mock behavior, unit-test results and remaining checks. |
 | [Independent policy evaluator](stage-03-build-policy.md) | AG-BUILD-004 policy and authority contracts, fail-closed decisions, unit-test results and remaining checks. |
+| [Support workflow orchestration](stage-03-build-workflow.md) | AG-BUILD-005 v1 contracts, pre-dispatch decisions, component-level tests and acceptance coverage limits. |
 
 Each stage record describes its task at the time it ran. The Build entry record documents the current approval and explains which Design review records are available.
 
