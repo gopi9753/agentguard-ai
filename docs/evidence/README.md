@@ -11,6 +11,7 @@
 | [Consolidated Design](stage-02-design.md) | AG-DESIGN-002 deliverables, baseline verification, measured inventory, documentation checks and review conditions. |
 | [Design remediation](stage-02-design-remediation.md) | AG-DESIGN-004 dispositions for the five AG-DESIGN-003 findings and the AG-DESIGN-006 follow-up on duplicate admission. |
 | [Build entry](stage-03-build-entry.md) | AG-BUILD-001 approval, Design closure provenance, remaining gates and stage-entry verification. |
+| [Python foundation](stage-03-build-foundation.md) | AG-BUILD-002 domain contracts, unit-test results, requirement mapping and remaining checks. |
 
 Each stage record describes its task at the time it ran. The Build entry record documents the current approval and explains which Design review records are available.
 

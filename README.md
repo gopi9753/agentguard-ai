@@ -1,15 +1,15 @@
 # AgentGuard AI
 
-AgentGuard AI is a proposed enterprise-oriented platform for governing AI agent execution. The project is in **Stage 03 — Build**. Application functionality is **NOT IMPLEMENTED**. The target is an independently runnable open-source release for a global audience.
+AgentGuard AI is an enterprise-oriented platform under development for governing AI agent execution. The project is in **Stage 03 — Build**. The database-independent Python foundation covers identity, bindings and logical execution state. The runnable support workflow is **NOT IMPLEMENTED**. The target is an independently runnable open-source release for a global audience.
 
-The approved MVP scope covers one synthetic customer-support request from authorized knowledge retrieval to a structured tool proposal, independent policy decision, bounded simulated execution and persisted audit evidence. The plan uses a deterministic provider to make each branch repeatable on modest hardware. Runtime verification and research experiments are **NOT RUN**.
+The approved MVP scope covers one synthetic customer-support request from authorized knowledge retrieval to a structured tool proposal, independent policy decision, bounded simulated execution and persisted audit evidence. The plan uses a deterministic provider to make each branch repeatable on modest hardware. Foundation unit tests have run. End-to-end runtime verification and research experiments are **NOT RUN**.
 
 | Topic | Starting point |
 | --- | --- |
 | Product and scope | [Problem](docs/understand/01-problem-statement.md), [vision](docs/understand/02-product-vision.md), [MVP and release boundaries](docs/understand/09-scope-and-non-goals.md) |
 | Requirements and verification | [Product requirements](docs/understand/06-product-requirements.md), [functional requirements](docs/understand/07-functional-requirements.md), [quality requirements](docs/understand/08-nonfunctional-requirements.md), [acceptance criteria](docs/understand/11-acceptance-criteria.md) |
 | Design candidate | [System architecture](docs/design/01-system-architecture.md), [requirements and test mapping](docs/design/09-requirements-traceability.md), [architecture decisions](docs/design/10-architecture-decisions.md), [Design evidence](docs/evidence/stage-02-design.md) |
-| Build | [Build entry and Design closure](docs/evidence/stage-03-build-entry.md), [implementation sequence](docs/planning/implementation-backlog.md#database-independent-build-sequence), [stage gates](docs/planning/lifecycle-stage-gates.md) |
+| Build | [Build entry and Design closure](docs/evidence/stage-03-build-entry.md), [Python foundation evidence](docs/evidence/stage-03-build-foundation.md), [implementation sequence](docs/planning/implementation-backlog.md#database-independent-build-sequence), [stage gates](docs/planning/lifecycle-stage-gates.md) |
 | Delivery and research | [55-day planning estimate](docs/planning/roadmap-55-days.md), [research protocol](research/research-protocol.md), [evidence pack](docs/evidence/README.md) |
 | Project governance | [Engineering instructions](AGENTS.md), [security](SECURITY.md), [contributing](CONTRIBUTING.md), [changelog](CHANGELOG.md) |
 
@@ -18,3 +18,11 @@ Madhamsetty Gopichand maintains AgentGuard AI. The maintainer approved Apache Li
 The Understand-stage review passed, and the reviewed discovery package was published at commit `2497d83`. The maintainer closed Design and approved local Build work in AG-BUILD-001. [Design entry record](docs/evidence/stage-02-design-entry.md) · [Build entry record](docs/evidence/stage-03-build-entry.md)
 
 Database-dependent implementation is **BLOCKED** until the separately authorized PostgreSQL feasibility rehearsal records AC-035 **PASS**. The rehearsal is **NOT RUN**. [Resource and verification strategy](docs/design/07-test-and-resource-strategy.md#ac-035-authorization-and-measured-rehearsal)
+
+## Run the foundation unit tests
+
+From the repository root in PowerShell with Python 3.12, run the standard-library suite directly from `src`. It requires no package installation or service startup.
+
+```powershell
+python -B -c "import runpy, sys; sys.path.insert(0, 'src'); runpy.run_module('unittest', run_name='__main__')" discover -s tests/unit -v
+```
