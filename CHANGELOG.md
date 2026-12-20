@@ -12,5 +12,6 @@
 
 - Implemented the database-independent Python foundation in AG-BUILD-002, including typed domain models, action bindings, identity contracts and lifecycle validation. All 23 unit tests passed at this milestone. [Foundation evidence](docs/evidence/stage-03-build-foundation.md)
 - Added the typed provider interface and offline deterministic mock in AG-BUILD-003, with structured output and citation validation. All 39 unit tests passed at this milestone. [Provider evidence](docs/evidence/stage-03-build-provider.md)
+- Added the independent policy evaluator in AG-BUILD-004. It checks scoped permission facts for bound acknowledgments, applies explicit versioned rules, and returns a structured allow, deny or require-approval decision. The approval-required unit cases use a synthetic rule. [Policy evaluator evidence](docs/evidence/stage-03-build-policy.md)
 
 The runnable support workflow and real LLM integration remain unimplemented. Production security remains unverified. All 35 planned acceptance tests remain **NOT RUN**. Database-dependent implementation remains **BLOCKED** pending a separately authorized AC-035 rehearsal with a measured PASS. No release has been made.
