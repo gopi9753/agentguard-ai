@@ -10,4 +10,7 @@
 - Prepared the consolidated architecture, control and verification plans for independent Design review. [Consolidated Design evidence](docs/evidence/stage-02-design.md)
 - Closed Design and entered Stage 03 — Build with maintainer approval. Sequenced database-independent P0 implementation first. Database-dependent work remains blocked pending a separately authorized AC-035 rehearsal with a measured PASS. [Build entry record](docs/evidence/stage-03-build-entry.md)
 
-Application functionality remains unimplemented. No release has been made.
+- Implemented the database-independent Python foundation in AG-BUILD-002, including typed domain models, action bindings, identity contracts and lifecycle validation. All 23 unit tests passed at this milestone. [Foundation evidence](docs/evidence/stage-03-build-foundation.md)
+- Added the typed provider interface and offline deterministic mock in AG-BUILD-003, with structured output and citation validation. All 39 unit tests passed at this milestone. [Provider evidence](docs/evidence/stage-03-build-provider.md)
+
+The runnable support workflow and real LLM integration remain unimplemented. Production security remains unverified. All 35 planned acceptance tests remain **NOT RUN**. Database-dependent implementation remains **BLOCKED** pending a separately authorized AC-035 rehearsal with a measured PASS. No release has been made.
