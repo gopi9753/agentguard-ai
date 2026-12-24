@@ -67,6 +67,11 @@ class SourceReference:
         if type(self.chunk_ordinal) is not int or self.chunk_ordinal < 0:
             raise InvalidInput("chunk_ordinal")
 
+    @property
+    def chunk_key(self) -> tuple[UUID, int, int]:
+        """The chunk identity within a tenant, ordered by document, version and ordinal."""
+        return self.document_id, self.version, self.chunk_ordinal
+
 
 @dataclass(frozen=True, slots=True)
 class SourceUnit:
@@ -121,10 +126,7 @@ class ModelInput:
             raise InvalidInput("context")
         if sum(len(unit.text) for unit in self.context) > MAX_CONTEXT_CHARS:
             raise InvalidInput("context")
-        chunk_keys = {
-            (unit.reference.document_id, unit.reference.version, unit.reference.chunk_ordinal)
-            for unit in self.context
-        }
+        chunk_keys = {unit.reference.chunk_key for unit in self.context}
         if len(chunk_keys) != len(self.context):
             raise InvalidInput("context")
 

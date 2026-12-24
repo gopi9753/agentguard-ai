@@ -4,6 +4,8 @@ AgentGuard AI is an enterprise-oriented platform under development for governing
 
 The approved MVP scope covers one synthetic customer-support request from authorized knowledge retrieval to a structured tool proposal, independent policy decision, bounded simulated execution and persisted audit evidence. The workflow validates supplied evidence and provider output, then returns a cited answer or evidence gap, a pre-dispatch rejection, a request for approval, an eligible execution handoff, or a typed failure. The implemented action is `ticket.acknowledge@1`. Approval-required behavior uses a synthetic rule in unit tests. Execution eligibility requires a separate guarded authority recheck before dispatch and commitment. End-to-end runtime verification and research experiments are **NOT RUN**.
 
+The database-independent retrieval foundation selects up to five units from ranked keyword matches supplied as eligible for a specific query. It preserves source references and applies stable ties and the existing context limits. Synthetic tests exercise the workflow's cited and `insufficient_evidence` outcomes. Keyword query processing, matching, scoring and authorization are planned for the gated PostgreSQL adapter. [Retrieval evidence](docs/evidence/stage-03-build-retrieval.md)
+
 | Topic | Starting point |
 | --- | --- |
 | Product and scope | [Problem](docs/understand/01-problem-statement.md), [vision](docs/understand/02-product-vision.md), [MVP and release boundaries](docs/understand/09-scope-and-non-goals.md) |
@@ -17,7 +19,7 @@ Madhamsetty Gopichand maintains AgentGuard AI. The maintainer approved Apache Li
 
 The Understand-stage review passed, and the reviewed discovery package was published at commit `2497d83`. The maintainer closed Design and approved local Build work in AG-BUILD-001. [Design entry record](docs/evidence/stage-02-design-entry.md) · [Build entry record](docs/evidence/stage-03-build-entry.md)
 
-Database-dependent implementation is **BLOCKED** until the separately authorized PostgreSQL feasibility rehearsal records AC-035 **PASS**. The rehearsal is **NOT RUN**. [Resource and verification strategy](docs/design/07-test-and-resource-strategy.md#ac-035-authorization-and-measured-rehearsal)
+Database-dependent implementation is **BLOCKED** until the separately authorized PostgreSQL feasibility rehearsal records AC-035 **PASS**. The rehearsal is deferred and remains required. Its status is **NOT RUN**. [Resource and verification strategy](docs/design/07-test-and-resource-strategy.md#ac-035-authorization-and-measured-rehearsal)
 
 ## Run the unit tests
 
